@@ -1,0 +1,203 @@
+body{
+  margin:0;
+  font-family:Arial;
+  background:radial-gradient(circle at top,#1a0000,#000);
+  color:#00ff88;
+}
+
+.container{
+  max-width:420px;
+  margin:70px auto;
+  padding:20px;
+}
+
+.topbar{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:50px;
+  background:linear-gradient(45deg,#b30000,#006600);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 15px;
+  z-index:999;
+}
+
+.logo,.menu-btn{
+  color:#fff;
+  font-weight:bold;
+  font-size:22px;
+}
+
+.side-menu{
+  position:fixed;
+  top:0;
+  right:-260px;
+  width:260px;
+  height:100%;
+  background:#000;
+  border-left:3px solid #00ff88;
+  padding:20px;
+  transition:.3s;
+  z-index:1000;
+}
+.side-menu.active{right:0}
+
+.side-menu a{
+  display:block;
+  color:#ffcccc;
+  margin:15px 0;
+  text-decoration:none;
+}
+
+.menu-info{
+  margin-top:15px;
+  color:#00ff88;
+}
+
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  z-index:998;
+}
+.menu-overlay.active{display:block}
+
+.banner-natal{
+  background:linear-gradient(45deg,#b30000,#006600);
+  color:#fff;
+  padding:15px;
+  border-radius:15px;
+  text-align:center;
+  font-weight:bold;
+  box-shadow:0 0 25px red,0 0 25px #00ff88;
+}
+
+.saldo-box{
+  margin-top:15px;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  background:rgba(0,0,0,.6);
+  border:2px solid #ffd700;
+  color:#ffd700;
+  font-weight:bold;
+}
+
+.card,.history{
+  margin-top:20px;
+  padding:15px;
+  border-radius:15px;
+  border:2px solid #00ff88;
+  background:rgba(0,0,0,.6);
+}
+
+label{
+  font-size:13px;
+  margin-top:10px;
+  display:block;
+}
+
+select,input{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  background:#0b0000;
+  border:2px solid #00ff88;
+  color:#00ff88;
+  border-radius:10px;
+}
+
+.upload-label{
+  margin-top:15px;
+  color:#ffd700;
+  font-weight:bold;
+}
+
+.fix-info{
+  margin-top:15px;
+  border:2px dashed #00ff88;
+  padding:10px;
+  border-radius:12px;
+}
+
+.fix-info div{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+}
+
+#fixPrice{color:#ffd700}
+
+.btn{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  background:linear-gradient(45deg,#006600,#00ff88);
+  border:none;
+  border-radius:14px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.deposit-btn{
+  background:linear-gradient(45deg,#0044cc,#00bbff);
+}
+
+.confirm-btn{
+  background:linear-gradient(45deg,#ff8800,#ffd700);
+  color:#000;
+  box-shadow:0 0 15px #ffd700;
+}
+
+.pay-choice{
+  display:none;
+  margin-top:12px;
+  gap:10px;
+}
+.pay-choice.active{display:flex}
+
+.pay-btn{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.pay-btn.dana{background:#00aaff;color:#fff}
+.pay-btn.gopay{background:#00cc88;color:#fff}
+.pay-btn.qris{background:#ffd700;color:#000}
+
+.pay-info{
+  margin-top:10px;
+  padding:10px;
+  border:2px dashed #ffd700;
+  border-radius:10px;
+  text-align:center;
+  color:#ffd700;
+}
+
+.qris-img{
+  width:100%;
+  border-radius:10px;
+}
+
+.history-item{
+  font-size:13px;
+  border-bottom:1px dashed #00ff88;
+  padding:5px 0;
+}
+
+footer{
+  text-align:center;
+  font-size:12px;
+  color:#ffcccc;
+  margin-top:20px;
+}

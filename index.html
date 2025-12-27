@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Suntik Sosmed</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">🎄 Suntik Sosmed</div>
+  <div class="menu-btn" id="menuBtn">☰</div>
+</div>
+
+<!-- SIDE MENU -->
+<div class="side-menu" id="sideMenu">
+  <h3>MENU</h3>
+  <a href="#">📢 Saluran</a>
+  <a href="#">💬 Discord Official</a>
+  <div class="menu-info">👑 Creator: <b>Minnz</b></div>
+</div>
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<div class="container">
+
+  <div class="banner-natal">
+    🎄 PROMO NATAL 🎁
+    <span>Suntik TikTok • IG • YT • Discord</span>
+  </div>
+
+  <!-- SALDO -->
+  <div class="saldo-box">
+    💰 Saldo Anda: <span id="saldo">Rp0</span>
+  </div>
+
+  <!-- ORDER -->
+  <div class="card">
+    <label>Layanan</label>
+    <select id="service">
+      <option value="">-- Pilih Layanan --</option>
+      <option value="tiktok">TikTok</option>
+      <option value="instagram">Instagram</option>
+      <option value="youtube">YouTube</option>
+      <option value="discord">Discord Member</option>
+    </select>
+
+    <label>Paket</label>
+    <select id="package">
+      <option value="">-- Pilih Paket --</option>
+    </select>
+
+    <label>Link / Username</label>
+    <input id="target" placeholder="Masukkan link / username">
+
+    <div class="fix-info">
+      <div><span>Jumlah</span><span id="fixQty">-</span></div>
+      <div><span>Harga</span><span id="fixPrice">Rp0</span></div>
+    </div>
+
+    <button class="btn" id="orderBtn" disabled>ORDER SEKARANG</button>
+  </div>
+
+  <!-- DEPOSIT -->
+  <div class="card">
+    <h3>Deposit</h3>
+
+    <label>Nominal Deposit (Min Rp1.000)</label>
+    <input id="depositAmount" type="number" placeholder="Contoh: 1000">
+
+    <button class="btn deposit-btn" id="depositBtn">PILIH PEMBAYARAN</button>
+
+    <div class="pay-choice" id="payChoice">
+      <button class="pay-btn dana" data-type="dana">DANA</button>
+      <button class="pay-btn gopay" data-type="gopay">GOPAY</button>
+      <button class="pay-btn qris" data-type="qris">QRIS</button>
+    </div>
+
+    <div class="pay-info" id="payInfo"></div>
+
+    <!-- UPLOAD BUKTI -->
+    <label class="upload-label">Upload Bukti Transfer</label>
+    <input type="file" id="proof" accept="image/*">
+
+    <button class="btn confirm-btn" id="confirmBtn" disabled>
+      SAYA SUDAH TRANSFER
+    </button>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="history">
+    <h3>Riwayat Order</h3>
+    <div id="historyList"></div>
+  </div>
+
+  <footer>© 2025 Created by Minnz</footer>
+</div>
+
+<script>
+let saldo = 0;
+let pendingDeposit = 0;
+
+const saldoText = document.getElementById("saldo");
+const service = document.getElementById("service");
+const pkg = document.getElementById("package");
+const target = document.getElementById("target");
+const orderBtn = document.getElementById("orderBtn");
+const fixQty = document.getElementById("fixQty");
+const fixPrice = document.getElementById("fixPrice");
+const historyList = document.getElementById("historyList");
+
+const payChoice = document.getElementById("payChoice");
+const payInfo = document.getElementById("payInfo");
+const depositAmount = document.getElementById("depositAmount");
+const confirmBtn = document.getElementById("confirmBtn");
+const proof = document.getElementById("proof");
+
+const NO_DANA = "083843066892";
+const NO_GOPAY = "083843066892";
+const QRIS_IMG = "qris.png"; // upload qris.png
+
+const packages = {
+  tiktok:[{qty:1000,price:10000}],
+  instagram:[{qty:1000,price:12000}],
+  youtube:[{qty:500,price:15000}],
+  discord:[{qty:1000,price:1}]
+};
+
+function updateSaldo(){
+  saldoText.innerText = "Rp" + saldo.toLocaleString("id-ID");
+}
+
+function validate(){
+  const p = packages[service.value]?.[pkg.value];
+  orderBtn.disabled = !(service.value && p && target.value.trim() && saldo >= p.price);
+}
+
+service.onchange = ()=>{
+  pkg.innerHTML='<option value="">-- Pilih Paket --</option>';
+  fixQty.innerText='-';
+  fixPrice.innerText='Rp0';
+  (packages[service.value]||[]).forEach((p,i)=>{
+    pkg.innerHTML+=`<option value="${i}">${p.qty} - Rp${p.price}</option>`;
+  });
+  validate();
+};
+
+pkg.onchange = ()=>{
+  const p = packages[service.value][pkg.value];
+  fixQty.innerText=p.qty;
+  fixPrice.innerText="Rp"+p.price;
+  validate();
+};
+
+target.oninput = validate;
+
+orderBtn.onclick = ()=>{
+  const p = packages[service.value][pkg.value];
+  saldo -= p.price;
+  updateSaldo();
+
+  const div=document.createElement("div");
+  div.className="history-item";
+  div.innerText=`${service.value.toUpperCase()} | ${p.qty} | Rp${p.price}`;
+  historyList.prepend(div);
+
+  alert("Order berhasil!");
+  validate();
+};
+
+// DEPOSIT
+depositBtn.onclick = ()=>{
+  payChoice.classList.toggle("active");
+};
+
+document.querySelectorAll(".pay-btn").forEach(btn=>{
+  btn.onclick = ()=>{
+    const nominal = Number(depositAmount.value);
+    if(!nominal || nominal < 1){
+      alert("Minimal deposit Rp1");
+      return;
+    }
+
+    pendingDeposit = nominal;
+    confirmBtn.disabled = true;
+    proof.value = "";
+
+    const type = btn.dataset.type;
+    if(type==="dana"){
+      payInfo.innerHTML = `📱 DANA:<br><b>${NO_DANA}</b>`;
+    }
+    if(type==="gopay"){
+      payInfo.innerHTML = `📱 GOPAY:<br><b>${NO_GOPAY}</b>`;
+    }
+    if(type==="qris"){
+      payInfo.innerHTML = `<img src="${QRIS_IMG}" class="qris-img">`;
+    }
+
+    payChoice.classList.remove("active");
+  };
+});
+
+// AKTIFKAN KONFIRMASI JIKA ADA FOTO
+proof.onchange = ()=>{
+  confirmBtn.disabled = proof.files.length === 0;
+};
+
+// KONFIRMASI
+confirmBtn.onclick = ()=>{
+  if(pendingDeposit <= 0 || proof.files.length === 0) return;
+
+  saldo += pendingDeposit;
+  updateSaldo();
+
+  alert("Deposit Rp"+pendingDeposit.toLocaleString("id-ID")+" berhasil masuk");
+
+  pendingDeposit = 0;
+  depositAmount.value = "";
+  proof.value = "";
+  payInfo.innerHTML = "";
+  confirmBtn.disabled = true;
+  validate();
+};
+
+// MENU
+menuBtn.onclick=()=>{
+  sideMenu.classList.add("active");
+  menuOverlay.classList.add("active");
+};
+menuOverlay.onclick=()=>{
+  sideMenu.classList.remove("active");
+  menuOverlay.classList.remove("active");
+};
+
+updateSaldo();
+</script>
+
+</body>
+</html>
